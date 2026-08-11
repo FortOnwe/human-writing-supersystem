@@ -1,6 +1,6 @@
 # Human Writing Supersystem v1.0
 
-A modular writing-editing system that combines pattern detection, voice preservation, fidelity control, genre-specific editing, targeted refinement, and document-scale consistency checks.
+A modular writing-editing system that combines pattern detection, voice preservation, fidelity control, genre-specific editing, targeted refinement and document-scale consistency checks.
 
 ## Core principles
 
