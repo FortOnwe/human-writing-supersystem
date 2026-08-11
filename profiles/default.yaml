@@ -1,0 +1,13 @@
+mode: auto
+edit_strength: auto
+voice: preserve
+output: clean
+hard_gates:
+- facts
+- numbers
+- dates
+- citations
+- quotes
+- qualifiers
+- terminology
+- causality

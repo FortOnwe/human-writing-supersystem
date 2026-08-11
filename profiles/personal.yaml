@@ -1,0 +1,10 @@
+mode: personal
+weights:
+  voice_match: 25
+  naturalness: 20
+  emotional_authenticity: 15
+  clarity: 10
+  specificity: 10
+  rhythm: 10
+  coherence: 5
+  concision: 5

@@ -1,0 +1,9 @@
+mode: technical
+weights:
+  clarity: 25
+  terminology_consistency: 25
+  coherence: 15
+  genre_fit: 15
+  concision: 10
+  naturalness: 5
+  rhythm: 5

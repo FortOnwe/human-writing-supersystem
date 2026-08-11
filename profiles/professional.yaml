@@ -1,0 +1,9 @@
+mode: professional
+weights:
+  clarity: 20
+  specificity: 20
+  genre_fit: 20
+  coherence: 15
+  concision: 10
+  naturalness: 10
+  voice_match: 5

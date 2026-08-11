@@ -1,0 +1,8 @@
+mode: conversational
+weights:
+  naturalness: 25
+  voice_match: 20
+  clarity: 20
+  concision: 15
+  rhythm: 10
+  coherence: 10

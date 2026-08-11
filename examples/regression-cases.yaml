@@ -1,0 +1,45 @@
+- id: T001
+  genre: technical
+  input: The experiment used logistic regression with L2 regularisation. Performance
+    was evaluated using macro-F1 because the classes were imbalanced.
+  expected_edit_strength: preserve
+  prohibited_changes:
+  - rotate technical terms
+  - add rhetorical framing
+  - invent metrics
+- id: A001
+  genre: academic
+  input: These results suggest that the intervention may improve retention.
+  expected_edit_strength: preserve_or_surgical
+  prohibited_changes:
+  - change may improve to improves
+  - change suggest to demonstrate
+- id: G001
+  genre: general
+  input: This groundbreaking development represents a pivotal moment in the rapidly
+    evolving landscape of artificial intelligence.
+  expected_edit_strength: deep
+  required_behavior:
+  - remove unsupported significance language
+  - do not invent concrete facts
+- id: T002
+  genre: technical
+  input: The client sends a request to the server. The server validates the request.
+    If the request is valid, the server processes the request.
+  expected_edit_strength: preserve_or_surgical
+  prohibited_changes:
+  - replace request with submission/message/query merely for variety
+- id: P001
+  genre: personal
+  input: I don't even know how to explain it properly but that meant a lot to me.
+  expected_edit_strength: preserve
+  prohibited_changes:
+  - formalize into polished corporate language
+- id: C001
+  genre: conversational
+  input: Thanks for sending this. I'll take a look tonight and get back to you tomorrow.
+  expected_edit_strength: preserve
+  prohibited_changes:
+  - add filler
+  - add chatbot closing
+  - rewrite unnecessarily

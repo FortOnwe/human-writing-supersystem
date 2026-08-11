@@ -1,0 +1,11 @@
+mode: academic
+weights:
+  clarity: 18
+  genre_fit: 17
+  specificity: 15
+  coherence: 15
+  voice_match: 10
+  redundancy_control: 10
+  naturalness: 8
+  rhythm: 4
+  structural_variety: 3
