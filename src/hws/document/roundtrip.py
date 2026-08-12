@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from hws.schemas.document import StructuredDocument
 
 

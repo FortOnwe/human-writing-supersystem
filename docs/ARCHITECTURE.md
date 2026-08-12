@@ -1,21 +1,27 @@
 # Architecture
 
+## Pipeline
+
 Input
-→ document segmentation
-→ protected-region extraction
-→ deterministic pattern analysis
-→ voice discovery
-→ minimum-intervention planning
+→ deterministic document segmentation
+→ protected-region projection
+→ local pattern scanning
+→ rhythm/structure analysis
+→ density classification
+→ evidence report
+→ minimum-intervention planner
 → candidate generation
 → semantic/format/voice validation
 → candidate selection
 → targeted repair
-→ rewrite + evidence report
+→ final rewrite + evidence report
 
-## Rules
-1. Pattern catalog is a single source of truth.
-2. Protected regions are never rewritten by default.
-3. Hard validation failures veto candidates.
-4. Conservative mode edits only justified spans.
-5. Independent judging is preferred.
-6. Detector scores are diagnostics only.
+## Phase 1 invariants
+
+1. Protected regions round-trip byte-for-character within Python text semantics.
+2. The editable projection has exactly the same character length as the source.
+3. Every span finding points back to source offsets.
+4. Pattern definitions are validated before scanning.
+5. Duplicate pattern IDs are rejected.
+6. Structural metrics are descriptive diagnostics, not authorship probabilities.
+7. Detector-oriented scores are not product truth.
