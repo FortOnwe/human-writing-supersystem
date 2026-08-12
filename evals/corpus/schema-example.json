@@ -1,0 +1,13 @@
+{
+  "id": "tech-docs-001",
+  "source_type": "human_first",
+  "genre": "technical",
+  "text": "The server validates the request before processing it.",
+  "voice_sample": null,
+  "expected_preservations": [
+    "server",
+    "request"
+  ],
+  "known_patterns": [],
+  "human_reference": null
+}
