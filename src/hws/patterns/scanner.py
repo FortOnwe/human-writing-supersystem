@@ -1,6 +1,8 @@
 import re
+
 from hws.schemas.findings import PatternFinding, Span
 from hws.schemas.patterns import PatternDefinition
+
 
 def scan_text(text: str, patterns: list[PatternDefinition]) -> list[PatternFinding]:
     findings: list[PatternFinding] = []

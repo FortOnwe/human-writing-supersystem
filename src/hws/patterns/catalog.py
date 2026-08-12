@@ -1,6 +1,8 @@
 from pathlib import Path
+
 import yaml
 from pydantic import TypeAdapter
+
 from hws.schemas.patterns import PatternDefinition
 
 _PATTERN_LIST = TypeAdapter(list[PatternDefinition])

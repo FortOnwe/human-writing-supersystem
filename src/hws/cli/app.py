@@ -1,7 +1,9 @@
 from pathlib import Path
+
 import typer
 from rich.console import Console
 from rich.table import Table
+
 from hws.document.protection import segment_document
 from hws.document.roundtrip import reconstruct
 from hws.patterns.catalog import load_catalog

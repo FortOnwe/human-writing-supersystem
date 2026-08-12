@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from typing import Literal
+
 from pydantic import BaseModel, Field
 
 SourceType = Literal["human_first", "mixed", "generated_first"]

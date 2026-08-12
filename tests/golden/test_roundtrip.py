@@ -1,6 +1,7 @@
 from hws.document.protection import segment_document
 from hws.document.roundtrip import reconstruct
 
+
 def test_roundtrip_preserves_literals() -> None:
     text = """Use `pip install hws`.
 

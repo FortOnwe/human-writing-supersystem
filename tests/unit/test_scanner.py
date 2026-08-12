@@ -1,6 +1,7 @@
 from hws.patterns.catalog import load_catalog
 from hws.patterns.scanner import scan_text
 
+
 def test_phrase_scanner_returns_span() -> None:
     text = "It is important to note that the dataset has 1,200 rows."
     findings = scan_text(text, load_catalog("catalog/patterns.yaml"))
