@@ -1,21 +1,21 @@
-- id: rhetorical.significance_testament
+- id: rhetorical.testament
   family: rhetorical
   severity: high
-  description: Formulaic significance framing that can substitute rhetoric for a concrete
-    consequence.
+  description: Formulaic significance framing.
   detection:
     type: phrase
     patterns:
     - serves as a testament to
+    - is a testament to
     min_occurrences: 1
-  false_positive_guards:
-  - quotation
-  - author voice strongly supports phrase
-  rewrite_guidance: State the concrete consequence directly; delete the frame if it
-    adds no information.
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: State the concrete evidence or consequence directly.
   examples:
-  - before: The result serves as a testament to the power of the method.
-    after: The method improved the measured result.
+  - before: The result serves as a testament to the power of the approach.
+    after: null
+  - before: Its popularity is a testament to the framework's impact.
+    after: null
 - id: rhetorical.pivotal_moment
   family: rhetorical
   severity: medium
@@ -24,40 +24,160 @@
     type: phrase
     patterns:
     - pivotal moment
+    - pivotal shift
     min_occurrences: 1
-  false_positive_guards:
-  - historically substantiated significance
-  - quotation
-  rewrite_guidance: Replace with the specific change or consequence when supported.
-  examples: []
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Name the specific change rather than declaring importance.
+  examples:
+  - before: This marks a pivotal moment in the field.
+    after: null
+  - before: The release represents a pivotal shift in practice.
+    after: null
+- id: rhetorical.underscores_importance
+  family: rhetorical
+  severity: medium
+  description: Generic importance framing.
+  detection:
+    type: phrase
+    patterns:
+    - underscores the importance of
+    - highlights the importance of
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: State what the evidence shows without a significance wrapper.
+  examples:
+  - before: The result underscores the importance of careful validation.
+    after: null
+  - before: This highlights the importance of transparent reporting.
+    after: null
+- id: rhetorical.at_its_core
+  family: rhetorical
+  severity: low
+  description: Potentially performative profundity framing.
+  detection:
+    type: phrase
+    patterns:
+    - at its core
+    - at the heart of
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove the frame if the underlying claim stands on its own.
+  examples:
+  - before: At its core, the problem is one of incentives.
+    after: null
+  - before: At the heart of the issue is a missing constraint.
+    after: null
+- id: rhetorical.real_question
+  family: rhetorical
+  severity: medium
+  description: Manufactured revelation framing.
+  detection:
+    type: phrase
+    patterns:
+    - the real question is
+    - the deeper question is
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Ask or state the actual question directly.
+  examples:
+  - before: The real question is whether the system generalizes.
+    after: null
+  - before: The deeper question is what the metric actually captures.
+    after: null
 - id: metadiscourse.important_to_note
   family: discourse
   severity: medium
-  description: Empty metadiscourse that can often be removed.
+  description: Empty metadiscourse.
   detection:
     type: phrase
     patterns:
     - it is important to note that
     - it is worth noting that
     min_occurrences: 1
-  false_positive_guards:
-  - emphasis is genuinely contrastive
-  rewrite_guidance: State the underlying fact directly when the frame adds no function.
-  examples: []
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: State the underlying fact directly.
+  examples:
+  - before: It is important to note that the dataset has 1,200 rows.
+    after: null
+  - before: It is worth noting that the test set is smaller.
+    after: null
+- id: metadiscourse.worth_mentioning
+  family: discourse
+  severity: low
+  description: Generic attention-directing metadiscourse.
+  detection:
+    type: phrase
+    patterns:
+    - it is worth mentioning that
+    - it should be noted that
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove the attention cue when the fact can stand alone.
+  examples:
+  - before: It is worth mentioning that the API is optional.
+    after: null
+  - before: It should be noted that the result is preliminary.
+    after: null
+- id: conclusion.in_conclusion
+  family: discourse
+  severity: low
+  description: Potentially mechanical conclusion opener.
+  detection:
+    type: phrase
+    patterns:
+    - in conclusion
+    - to conclude
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Use only when the genre benefits from explicit conclusion signposting.
+  examples:
+  - before: In conclusion, the method performed well.
+    after: null
+  - before: To conclude, the evidence remains mixed.
+    after: null
+- id: conclusion.ultimately
+  family: discourse
+  severity: low
+  description: Potentially generic synthesis cue.
+  detection:
+    type: phrase
+    patterns:
+    - ultimately
+    - overall
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Keep only when it performs real synthesis.
+  examples:
+  - before: Ultimately, the trade-off is between speed and accuracy.
+    after: null
+  - before: Overall, the findings were mixed.
+    after: null
 - id: chatbot.great_question
   family: chatbot_artifact
   severity: high
-  description: Chatbot residue in finished prose.
+  description: Chatbot wrapper residue.
   detection:
     type: phrase
     patterns:
     - Great question!
     - Great question.
     min_occurrences: 1
-  false_positive_guards:
-  - intentional dialogue
-  rewrite_guidance: Remove unless the conversational context requires it.
-  examples: []
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove from finished artifacts unless intentional dialogue.
+  examples:
+  - before: Great question! The answer depends on the data.
+    after: null
+  - before: Great question. There are two constraints.
+    after: null
 - id: chatbot.hope_this_helps
   family: chatbot_artifact
   severity: high
@@ -68,38 +188,159 @@
     - I hope this helps
     - Hope this helps
     min_occurrences: 1
-  false_positive_guards:
-  - genuine author voice in personal email
-  rewrite_guidance: Remove unless it serves the real voice and context.
-  examples: []
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove unless it belongs to the actual writer's conversational voice.
+  examples:
+  - before: I hope this helps.
+    after: null
+  - before: Hope this helps with the assignment.
+    after: null
+- id: chatbot.feel_free
+  family: chatbot_artifact
+  severity: medium
+  description: Generic assistant-style closing.
+  detection:
+    type: phrase
+    patterns:
+    - Feel free to ask
+    - Feel free to reach out
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove unless the communication context genuinely calls for it.
+  examples:
+  - before: Feel free to ask if you need anything else.
+    after: null
+  - before: Feel free to reach out with questions.
+    after: null
+- id: chatbot.would_you_like
+  family: chatbot_artifact
+  severity: medium
+  description: Assistant follow-up wrapper in a finished artifact.
+  detection:
+    type: phrase
+    patterns:
+    - Would you like me to
+    - Do you want me to
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove when the output should contain only the finished artifact.
+  examples:
+  - before: Would you like me to make this shorter?
+    after: null
+  - before: Do you want me to add examples?
+    after: null
 - id: lexical.rapidly_evolving_landscape
   family: lexical
   severity: high
-  description: Dense generic abstraction and trend framing.
+  description: Dense generic trend framing.
   detection:
     type: phrase
     patterns:
     - rapidly evolving landscape
+    - ever-evolving landscape
     min_occurrences: 1
-  false_positive_guards:
-  - quotation
-  rewrite_guidance: Name the concrete domain change instead.
-  examples: []
-- id: rhetorical.not_just_but
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Name the concrete change instead.
+  examples:
+  - before: the rapidly evolving landscape of AI regulation
+    after: null
+  - before: the ever-evolving landscape of digital health
+    after: null
+- id: lexical.seamless
+  family: lexical
+  severity: low
+  description: Promotional adjective that often lacks measurable content.
+  detection:
+    type: phrase
+    patterns:
+    - seamless integration
+    - seamless experience
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Describe the actual integration or user consequence.
+  examples:
+  - before: The tool provides seamless integration with the platform.
+    after: null
+  - before: Users receive a seamless experience.
+    after: null
+- id: lexical.groundbreaking
+  family: lexical
+  severity: medium
+  description: Unsupported novelty or promotion language.
+  detection:
+    type: phrase
+    patterns:
+    - groundbreaking approach
+    - groundbreaking solution
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: State the novel mechanism or evidence instead.
+  examples:
+  - before: This groundbreaking approach changes the workflow.
+    after: null
+  - before: The company introduced a groundbreaking solution.
+    after: null
+- id: lexical.cuttting_edge
+  family: lexical
+  severity: medium
+  description: Promotional frontier language.
+  detection:
+    type: phrase
+    patterns:
+    - cutting-edge
+    - state-of-the-art solution
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Use a concrete capability or benchmark when supported.
+  examples:
+  - before: The product uses cutting-edge technology.
+    after: null
+  - before: It is a state-of-the-art solution for teams.
+    after: null
+- id: syntactic.serves_as
+  family: syntactic
+  severity: low
+  description: Copula avoidance.
+  detection:
+    type: phrase
+    patterns:
+    - serves as
+    - stands as
+    - functions as
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Prefer a direct copula or verb when no semantic distinction is lost.
+  examples:
+  - before: The dashboard serves as the main interface.
+    after: null
+  - before: The report stands as evidence of progress.
+    after: null
+- id: syntactic.not_just
   family: syntactic
   severity: medium
-  description: Formulaic contrast construction, especially when repeated.
+  description: Formulaic contrast construction when repeated.
   detection:
     type: phrase
     patterns:
     - not just
-    min_occurrences: 1
-  false_positive_guards:
-  - contrast is semantically necessary
-  - single natural use
-  rewrite_guidance: Keep when the contrast matters; otherwise state the claim directly.
-  examples: []
-- id: participial.highlighting
+    min_occurrences: 2
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Keep genuine contrast; otherwise state the claim directly.
+  examples:
+  - before: It is not just a tool but a workflow change. It is not just faster but easier to audit.
+    after: null
+  - before: This is not just a model; it changes deployment. It is not just technical; it affects governance.
+    after: null
+- id: participial.commentary
   family: syntactic
   severity: low
   description: Trailing participial interpretation can become repetitive.
@@ -109,8 +350,474 @@
     - ', highlighting'
     - ', underscoring'
     - ', showcasing'
+    - ', demonstrating'
     min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Split or remove the trailing interpretation when it adds no supported information.
+  examples:
+  - before: Accuracy rose, highlighting the method's value.
+    after: null
+  - before: The score improved, demonstrating its effectiveness.
+    after: null
+- id: transition.moreover
+  family: discourse
+  severity: low
+  description: Formal transition opener that can become mechanical when repeated.
+  detection:
+    type: phrase
+    patterns:
+    - Moreover,
+    min_occurrences: 2
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Vary or remove only when repeated and unnecessary.
+  examples:
+  - before: Moreover, the second test produced the same result.
+    after: null
+  - before: Moreover, the evaluation used an external set.
+    after: null
+- id: transition.furthermore
+  family: discourse
+  severity: low
+  description: Formal transition opener that can become mechanical when repeated.
+  detection:
+    type: phrase
+    patterns:
+    - Furthermore,
+    min_occurrences: 2
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Vary or remove only when repeated and unnecessary.
+  examples:
+  - before: Furthermore, the model was recalibrated.
+    after: null
+  - before: Furthermore, the ablation used the same split.
+    after: null
+- id: transition.additionally
+  family: discourse
+  severity: low
+  description: Formal transition opener that can become mechanical when repeated.
+  detection:
+    type: phrase
+    patterns:
+    - Additionally,
+    min_occurrences: 2
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Vary or remove only when repeated and unnecessary.
+  examples:
+  - before: Additionally, the test included a second domain.
+    after: null
+  - before: Additionally, the report records latency.
+    after: null
+- id: vague_attribution.studies_show
+  family: evidence
+  severity: medium
+  description: Vague attribution without an identified source.
+  detection:
+    type: phrase
+    patterns:
+    - studies show
+    - research shows
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes:
+  - \[\d+(?:\s*,\s*\d+)*\]
+  - \([A-Z][A-Za-z-]+(?:\s+et\s+al\.)?,?\s+\d{4}\)
+  rewrite_guidance: Identify the source or state the claim without borrowed authority.
+  examples:
+  - before: Studies show that the intervention works.
+    after: null
+  - before: Research shows that users prefer shorter forms.
+    after: null
+- id: vague_attribution.experts_say
+  family: evidence
+  severity: medium
+  description: Vague authority attribution.
+  detection:
+    type: phrase
+    patterns:
+    - experts say
+    - experts believe
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Identify the experts or remove the vague authority cue.
+  examples:
+  - before: Experts say the market will recover.
+    after: null
+  - before: Experts believe the approach is safer.
+    after: null
+- id: rhetorical.broader_implications
+  family: rhetorical
+  severity: low
+  description: Generic broadening move.
+  detection:
+    type: phrase
+    patterns:
+    - broader implications
+    - wider implications
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Name the specific downstream consequence.
+  examples:
+  - before: The result has broader implications for policy.
+    after: null
+  - before: This has wider implications for deployment.
+    after: null
+- id: rhetorical.more_than
+  family: rhetorical
+  severity: low
+  description: Potential rhetorical elevation.
+  detection:
+    type: phrase
+    patterns:
+    - more than just
+    - more than merely
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Keep only when the contrast carries real information.
+  examples:
+  - before: This is more than just a technical problem.
+    after: null
+  - before: The change is more than merely cosmetic.
+    after: null
+- id: generic_intro.recent_years
+  family: discourse
+  severity: low
+  description: Generic temporal introduction.
+  detection:
+    type: phrase
+    patterns:
+    - in recent years
+    - over the past few years
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Begin with the specific development when possible.
+  examples:
+  - before: In recent years, AI has changed many industries.
+    after: null
+  - before: Over the past few years, remote work has expanded.
+    after: null
+- id: generic_intro.today_world
+  family: discourse
+  severity: medium
+  description: Generic scene-setting introduction.
+  detection:
+    type: phrase
+    patterns:
+    - in today's rapidly changing world
+    - in today's fast-paced world
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Start with the actual problem, evidence, or constraint.
+  examples:
+  - before: In today's rapidly changing world, organizations need agility.
+    after: null
+  - before: In today's fast-paced world, data matters more than ever.
+    after: null
+- id: generic_future.continues_to_evolve
+  family: discourse
+  severity: low
+  description: Generic future-looking conclusion.
+  detection:
+    type: phrase
+    patterns:
+    - as technology continues to evolve
+    - as the field continues to evolve
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Replace with a concrete next uncertainty or decision.
+  examples:
+  - before: As technology continues to evolve, new opportunities will emerge.
+    after: null
+  - before: As the field continues to evolve, further work will be needed.
+    after: null
+- id: formatting.final_answer
+  family: chatbot_artifact
+  severity: medium
+  description: Model/UI wrapper copied into an artifact.
+  detection:
+    type: phrase
+    patterns:
+    - '### Final Answer'
+    - '## Final Answer'
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Remove wrapper headings that are not part of the requested artifact.
+  examples:
+  - before: '### Final Answer
+
+      The method uses two stages.'
+    after: null
+  - before: '## Final Answer
+
+      The result is below.'
+    after: null
+- id: formatting.humanized_version
+  family: chatbot_artifact
+  severity: medium
+  description: Editing wrapper copied into the artifact.
+  detection:
+    type: phrase
+    patterns:
+    - '### Humanized Version'
+    - '## Humanized Version'
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Return the artifact itself unless the wrapper is requested.
+  examples:
+  - before: '### Humanized Version
+
+      The revised paragraph follows.'
+    after: null
+  - before: '## Humanized Version
+
+      This version is shorter.'
+    after: null
+- id: syntax.negative_parallelism
+  family: syntactic
+  severity: medium
+  description: Formulaic not-X-but-Y contrast.
+  detection:
+    type: regex
+    regex: \bnot\s+(?:only|merely|just)\b.{0,100}?\bbut\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Keep when semantically useful; otherwise state the positive claim directly.
+  examples:
+  - before: It is not only efficient but also easier to audit.
+    after: null
+  - before: This is not merely faster but more predictable.
+    after: null
+- id: syntax.copula_avoidance
+  family: syntactic
+  severity: low
+  description: Potentially inflated substitute for a plain copula.
+  detection:
+    type: regex
+    regex: \b(?:serves|stands|functions|acts)\s+as\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Use 'is' or a direct verb where that is more precise.
+  examples:
+  - before: The system serves as the control layer.
+    after: null
+  - before: The note functions as a short guide.
+    after: null
+- id: intro.generic_world
+  family: discourse
+  severity: medium
+  description: Generic modern-world introduction.
+  detection:
+    type: regex
+    regex: \bin\s+(?:today['’]s|the modern)\s+(?:world|era)\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Open with the specific subject instead.
+  examples:
+  - before: In today's world, data is everywhere.
+    after: null
+  - before: In the modern era, organizations depend on software.
+    after: null
+- id: conclusion.generic_future
+  family: discourse
+  severity: low
+  description: Generic future-looking closure.
+  detection:
+    type: regex
+    regex: \bas\s+(?:technology|the field|AI)\s+continues\s+to\s+(?:evolve|advance)\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: End with a concrete unresolved issue, decision, or finding.
+  examples:
+  - before: As technology continues to evolve, teams must adapt.
+    after: null
+  - before: As AI continues to advance, more questions will emerge.
+    after: null
+- id: evidence.vague_reports
+  family: evidence
+  severity: medium
+  description: Vague report attribution.
+  detection:
+    type: regex
+    regex: \b(?:industry\s+reports|recent\s+reports)\s+(?:show|suggest|indicate)\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: Identify the report or remove unsupported authority framing.
+  examples:
+  - before: Industry reports show strong demand.
+    after: null
+  - before: Recent reports suggest adoption is increasing.
+    after: null
+- id: rhetorical.significance_marks
+  family: rhetorical
+  severity: medium
+  description: Significance declaration without concrete consequence.
+  detection:
+    type: regex
+    regex: \bmarks?\s+(?:a|an)\s+(?:significant|important|major)\s+(?:shift|milestone|change)\b
+    min_occurrences: 1
+  false_positive_guards: []
+  guard_regexes: []
+  rewrite_guidance: State the actual change and why it matters.
+  examples:
+  - before: This marks a significant shift in deployment.
+    after: null
+  - before: The release marks an important milestone for the project.
+    after: null
+- id: cluster.ai_abstraction
+  family: lexical
+  severity: high
+  description: Cluster of generic abstract AI-associated vocabulary.
+  detection:
+    type: lexicon_density
+    terms:
+    - delve
+    - tapestry
+    - realm
+    - landscape
+    - multifaceted
+    - nuanced
+    - interplay
+    - pivotal
+    - testament
+    min_occurrences: 2
+    min_distinct_terms: 2
+    window_words: 70
   false_positive_guards:
-  - clause carries necessary meaning
-  rewrite_guidance: Remove or split into a direct claim when needed.
+  - single domain-appropriate use should not trigger the cluster
+  guard_regexes: []
+  rewrite_guidance: Replace the cluster with concrete domain-specific language.
+  examples:
+  - before: We delve into a nuanced landscape shaped by a complex interplay of factors.
+    after: null
+  - before: The multifaceted realm forms a tapestry of competing priorities.
+    after: null
+- id: cluster.promotion
+  family: lexical
+  severity: medium
+  description: Cluster of promotional adjectives.
+  detection:
+    type: lexicon_density
+    terms:
+    - groundbreaking
+    - transformative
+    - revolutionary
+    - seamless
+    - powerful
+    - remarkable
+    - innovative
+    min_occurrences: 3
+    min_distinct_terms: 3
+    window_words: 60
+  false_positive_guards:
+  - single domain-appropriate use should not trigger the cluster
+  guard_regexes: []
+  rewrite_guidance: Keep only claims supported by concrete capability or evidence.
+  examples:
+  - before: This innovative, powerful and transformative platform changes the workflow.
+    after: null
+  - before: A remarkable and groundbreaking solution delivers a seamless experience.
+    after: null
+- id: cluster.transition
+  family: discourse
+  severity: medium
+  description: Dense cluster of formal transition openers.
+  detection:
+    type: lexicon_density
+    terms:
+    - additionally
+    - consequently
+    - furthermore
+    - moreover
+    - nevertheless
+    - therefore
+    - thus
+    min_occurrences: 3
+    min_distinct_terms: 3
+    window_words: 100
+  false_positive_guards:
+  - single domain-appropriate use should not trigger the cluster
+  guard_regexes: []
+  rewrite_guidance: Remove unnecessary signposting and let logical relations carry the transition.
+  examples:
+  - before: Moreover the first result holds. Furthermore the second test agrees. Additionally the third
+      sample is larger.
+    after: null
+  - before: Consequently the score rose. Therefore the model passed. Thus the team deployed it.
+    after: null
+- id: structure.uniform_sentence_length
+  family: structural
+  severity: medium
+  description: Sentence lengths are unusually uniform across a sufficiently long passage.
+  detection:
+    type: structural
+    metric: sentence_length_cv
+    threshold: 0.18
+    comparator: lte
+    min_samples: 6
+  false_positive_guards:
+  - genre and author voice can justify the measured structure
+  guard_regexes: []
+  rewrite_guidance: Inspect for repeated sentence templates; vary only where meaning and voice justify
+    it.
+  examples: []
+- id: structure.uniform_paragraph_length
+  family: structural
+  severity: low
+  description: Paragraph lengths are unusually uniform.
+  detection:
+    type: structural
+    metric: paragraph_length_cv
+    threshold: 0.2
+    comparator: lte
+    min_samples: 4
+  false_positive_guards:
+  - genre and author voice can justify the measured structure
+  guard_regexes: []
+  rewrite_guidance: Inspect whether paragraphs have been forced into equal-sized blocks.
+  examples: []
+- id: structure.repeated_openers
+  family: structural
+  severity: medium
+  description: A large share of sentences reuse the same two-word opener.
+  detection:
+    type: structural
+    metric: repeated_opener_ratio
+    threshold: 0.45
+    comparator: gte
+    min_samples: 6
+  false_positive_guards:
+  - genre and author voice can justify the measured structure
+  guard_regexes: []
+  rewrite_guidance: Vary sentence openings only where repetition is mechanical.
+  examples: []
+- id: structure.transition_density
+  family: structural
+  severity: medium
+  description: A high share of sentences begin with formal transition words.
+  detection:
+    type: structural
+    metric: transition_opener_ratio
+    threshold: 0.3
+    comparator: gte
+    min_samples: 6
+  false_positive_guards:
+  - genre and author voice can justify the measured structure
+  guard_regexes: []
+  rewrite_guidance: Remove or vary unnecessary transition openers.
   examples: []
