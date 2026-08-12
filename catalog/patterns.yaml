@@ -1,0 +1,116 @@
+- id: rhetorical.significance_testament
+  family: rhetorical
+  severity: high
+  description: Formulaic significance framing that can substitute rhetoric for a concrete
+    consequence.
+  detection:
+    type: phrase
+    patterns:
+    - serves as a testament to
+    min_occurrences: 1
+  false_positive_guards:
+  - quotation
+  - author voice strongly supports phrase
+  rewrite_guidance: State the concrete consequence directly; delete the frame if it
+    adds no information.
+  examples:
+  - before: The result serves as a testament to the power of the method.
+    after: The method improved the measured result.
+- id: rhetorical.pivotal_moment
+  family: rhetorical
+  severity: medium
+  description: Inflated significance framing.
+  detection:
+    type: phrase
+    patterns:
+    - pivotal moment
+    min_occurrences: 1
+  false_positive_guards:
+  - historically substantiated significance
+  - quotation
+  rewrite_guidance: Replace with the specific change or consequence when supported.
+  examples: []
+- id: metadiscourse.important_to_note
+  family: discourse
+  severity: medium
+  description: Empty metadiscourse that can often be removed.
+  detection:
+    type: phrase
+    patterns:
+    - it is important to note that
+    - it is worth noting that
+    min_occurrences: 1
+  false_positive_guards:
+  - emphasis is genuinely contrastive
+  rewrite_guidance: State the underlying fact directly when the frame adds no function.
+  examples: []
+- id: chatbot.great_question
+  family: chatbot_artifact
+  severity: high
+  description: Chatbot residue in finished prose.
+  detection:
+    type: phrase
+    patterns:
+    - Great question!
+    - Great question.
+    min_occurrences: 1
+  false_positive_guards:
+  - intentional dialogue
+  rewrite_guidance: Remove unless the conversational context requires it.
+  examples: []
+- id: chatbot.hope_this_helps
+  family: chatbot_artifact
+  severity: high
+  description: Generic chatbot closing residue.
+  detection:
+    type: phrase
+    patterns:
+    - I hope this helps
+    - Hope this helps
+    min_occurrences: 1
+  false_positive_guards:
+  - genuine author voice in personal email
+  rewrite_guidance: Remove unless it serves the real voice and context.
+  examples: []
+- id: lexical.rapidly_evolving_landscape
+  family: lexical
+  severity: high
+  description: Dense generic abstraction and trend framing.
+  detection:
+    type: phrase
+    patterns:
+    - rapidly evolving landscape
+    min_occurrences: 1
+  false_positive_guards:
+  - quotation
+  rewrite_guidance: Name the concrete domain change instead.
+  examples: []
+- id: rhetorical.not_just_but
+  family: syntactic
+  severity: medium
+  description: Formulaic contrast construction, especially when repeated.
+  detection:
+    type: phrase
+    patterns:
+    - not just
+    min_occurrences: 1
+  false_positive_guards:
+  - contrast is semantically necessary
+  - single natural use
+  rewrite_guidance: Keep when the contrast matters; otherwise state the claim directly.
+  examples: []
+- id: participial.highlighting
+  family: syntactic
+  severity: low
+  description: Trailing participial interpretation can become repetitive.
+  detection:
+    type: phrase
+    patterns:
+    - ', highlighting'
+    - ', underscoring'
+    - ', showcasing'
+    min_occurrences: 1
+  false_positive_guards:
+  - clause carries necessary meaning
+  rewrite_guidance: Remove or split into a direct claim when needed.
+  examples: []

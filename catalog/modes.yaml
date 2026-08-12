@@ -1,0 +1,6 @@
+conservative:
+  max_scope: span
+standard:
+  max_scope: paragraph
+deep:
+  max_scope: document
